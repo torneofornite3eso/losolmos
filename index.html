@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiempo Pro - Planificador de estudio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>📚 Tiempo Pro</h1>
+      <p>Organiza tus clases, tareas y sesiones de enfoque sin distracciones.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>🗓️ Calendario de estudio</h2>
+        <div class="calendar-header">
+          <button id="prevMonth" aria-label="Mes anterior">◀</button>
+          <h3 id="monthLabel"></h3>
+          <button id="nextMonth" aria-label="Mes siguiente">▶</button>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>⏰ Agenda del día <span id="selectedDateLabel"></span></h2>
+        <form id="eventForm" class="grid-form">
+          <input type="time" id="eventTime" required />
+          <input type="text" id="eventSubject" placeholder="Asignatura (ej. Matemáticas)" required />
+          <input type="text" id="eventTitle" placeholder="Actividad (ej. Repasar tema 3)" required />
+          <button type="submit">Añadir bloque</button>
+        </form>
+        <ul id="eventList" class="check-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>✅ Tareas por asignaturas</h2>
+        <form id="taskForm" class="grid-form">
+          <input type="text" id="taskSubject" placeholder="Asignatura" required />
+          <input type="text" id="taskTitle" placeholder="Tarea para tachar" required />
+          <button type="submit">Añadir tarea</button>
+        </form>
+        <div id="subjectTaskBoards" class="subject-boards"></div>
+      </section>
+
+      <section class="card focus-card">
+        <h2>🔒 Modo enfoque (Instagram + TikTok)</h2>
+        <p>
+          Esta app activa un modo de concentración y te guía para usar el bloqueo real del móvil
+          (Bienestar Digital / Tiempo de uso) para Instagram y TikTok.
+        </p>
+        <div class="focus-controls">
+          <label>
+            Duración (min)
+            <input type="number" id="focusMinutes" min="5" value="30" />
+          </label>
+          <button id="startFocus">Iniciar modo enfoque</button>
+          <button id="stopFocus" class="secondary">Detener</button>
+        </div>
+        <p id="focusStatus">No hay sesión activa.</p>
+        <div class="app-block-demo">
+          <button id="openInstagram" class="danger">Abrir Instagram</button>
+          <button id="openTikTok" class="danger">Abrir TikTok</button>
+        </div>
+        <details>
+          <summary>Cómo bloquearlas de verdad en el móvil</summary>
+          <ul>
+            <li><strong>Android:</strong> Ajustes → Bienestar digital → Modo concentración → bloquear Instagram y TikTok.</li>
+            <li><strong>iPhone:</strong> Ajustes → Tiempo de uso → Límites de apps → Redes sociales.</li>
+            <li>Activa ese modo cuando inicies una sesión aquí para bloqueo completo del sistema.</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <dialog id="blockDialog">
+      <h3>🚫 App bloqueada durante el estudio</h3>
+      <p>Vuelve a tu plan. Mantén el foco hasta terminar la sesión.</p>
+      <button id="closeBlockDialog">Seguir estudiando</button>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
